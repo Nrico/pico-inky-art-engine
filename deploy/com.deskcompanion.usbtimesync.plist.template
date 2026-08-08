@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.deskcompanion.usbtimesync</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>__PYTHON__</string>
+        <string>__REPO_DIR__/usb_time_sync.py</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>__REPO_DIR__</string>
+
+    <!-- Start on login, and relaunch if it ever exits/crashes (e.g. the
+         Pico gets unplugged -- find_data_port() raises, launchd just
+         restarts and retries once it's back). -->
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+
+    <!-- Don't hot-loop-restart while the Pico is unplugged -- wait at
+         least this many seconds between attempts. -->
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+
+    <key>ProcessType</key>
+    <string>Background</string>
+
+    <!-- Deliberately NOT under __REPO_DIR__: that's on the external
+         /Volumes/Blue USB drive, and launchd opens these paths itself
+         before exec'ing the child -- it has no TCC grant for that volume
+         (see relay/deploy/ for the same issue, hit and fixed there
+         first). Keep logs on the internal disk. -->
+    <key>StandardOutPath</key>
+    <string>__LOG_DIR__/usbtimesync.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>__LOG_DIR__/usbtimesync.err.log</string>
+</dict>
+</plist>
