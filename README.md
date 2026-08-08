@@ -80,3 +80,6 @@ output as `gen=` times). The engine hides most of this by precomputing
 the *next* frame during the idle gap after showing the current one, so
 the 1-minute active-hours cadence isn't paying the generation cost right
 at the update deadline -- see `art_engine.py`'s header comment for how.
+
+---
+More projects at [enricolorenzo.com](https://enricolorenzo.com) · art at [enricotrujillo.com](https://enricotrujillo.com)
